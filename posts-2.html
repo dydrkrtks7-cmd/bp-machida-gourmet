@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (2/2) · machida-gourmet</title>
+  <meta name="description" content="machida-gourmet에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://idae-massage-note.water-server.store/posts-2.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+        /* CSS Reset & Variables */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-tertiary: #1e1e1e;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --accent-color: #d4af37;
+            --accent-hover: #f3e5ab;
+            --border-color: #2c2c2e;
+            --font-serif: 'Playfair Display', 'Noto Serif KR', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            letter-spacing: -0.02em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            letter-spacing: -0.03em;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Header & Navigation */
+        .v-main-1wdk-container {
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .v-item-bi6p {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .r-ico-r2x5 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent-color);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+        }
+
+        .v-main-1wdk-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .v-main-1wdk-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+        }
+
+        .v-main-1wdk-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* Layout & Sections */
+        .hero-section {
+            padding: var(--spacing-lg) var(--spacing-md);
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+
+        @media (min-width: 768px) {
+            .editorial-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .full-width-column {
+                grid-column: span 2;
+            }
+        }
+
+        .editorial-card {
+            background-color: var(--bg-secondary);
+            padding: 2.5rem;
+            border-left: 3px solid var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        .editorial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Lists and Details */
+        .styled-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .styled-list li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .styled-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* FAQ Accordion Style */
+        .faq-section {
+            background-color: var(--bg-tertiary);
+            padding: var(--spacing-lg) var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: var(--spacing-md) var(--spacing-md);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        footer p {
+            text-align: center;
+            margin-bottom: 0;
+        }
+    </style>
+  <meta property="og:title" content="글 목록 (2/2) · machida-gourmet">
+  <meta property="og:description" content="machida-gourmet에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://idae-massage-note.water-server.store/posts-2.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header class="v-main-1wdk-container">
+        <nav class="v-item-bi6p">
+            <a href="/" class="r-ico-r2x5">MACHIDA GOURMET</a>
+            <ul class="v-main-1wdk-menu">
+                <li><a href="/" class="v-main-1wdk-link">Home</a></li>
+                <li><a href="/guide" class="v-main-1wdk-link">Guide</a></li>
+                <li><a href="/archive" class="v-main-1wdk-link">Archive</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 33개 · 2/2 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0043.html">Machida gourmet 안내 및 도메인 파워 증폭 방안</a>
+        <p class="post-item__summary">정밀한 정보 구조를 수립하려면 체계적인 사이트 맵 설계와 높은 외부 링크 확보라는 조건들이 우선 충족되어야 합니다. 이러한 기준에서 본다면 Machida gourmet 안내 소식은 지역 콘텐츠 전문</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0044.html">Machida gourmet 안내 및 합정 트렌드 서포터 정보</a>
+        <p class="post-item__summary">화려하게 빛나는 번화가 골목길에서 진정한 로컬 트렌드와 문화를 발견하고 싶으신가요? 최근 많은 이들이 찾는 Machida gourmet 안내 자료를 살펴보면 특색 있는 모임 공간과 숨겨진 명소들이 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0034.html">Machida gourmet 안내와 함께 알아보는 마곡 유흥 추천정보</a>
+        <p class="post-item__summary">흔히 지역의 밤 문화는 무조건 늦은 밤에 시작되어야만 즐겁다는 오해를 하곤 합니다. 하지만 Machida gourmet 안내를 참고하며 지역 특성을 파악하듯, 마곡 지역의 유흥 역시 적절한 시간대 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0035.html">Machida gourmet 안내로 확인하는 합정 노래방 추천정보 가이드</a>
+        <p class="post-item__summary">인원 구성의 적절성, 음향 시설의 상태, 그리고 접근의 편리성이라는 세 가지 조건을 충족할 때 비로소 만족스러운 시간을 기대할 수 있습니다. Machida gourmet 안내 사례처럼 지역 정보를 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0036.html">Machida gourmet 안내 및 연남 클럽 추천정보 비교와 선택</a>
+        <p class="post-item__summary">평소 가보고 싶었던 장소를 고를 때 여러분은 어떤 기준을 가장 먼저 생각하시나요? 마치 Machida gourmet 안내를 통해 식당을 고르는 과정과 비슷하게, 연남 지역의 활기찬 밤을 즐기기 위해</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0037.html">Machida gourmet 안내와 합정 셔츠룸 추천정보 가이드</a>
+        <p class="post-item__summary">해외의 Machida gourmet 안내 문서를 참고하는 방식처럼, 합정 지역의 유흥 문화를 탐색할 때도 체계적인 접근이 필요합니다. 합정 셔츠룸 추천정보를 확인하기 전, 우선 본인이 찾는 업체의 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0038.html">Machida gourmet 안내 및 공덕 가라오케 추천정보 비교</a>
+        <p class="post-item__summary">낯선 Machida gourmet 안내 정보를 읽듯 새로운 지역의 유흥 업소를 찾을 때는 기준점이 필요합니다. 특히 공덕 가라오케 추천정보를 검색하다 보면 가격대가 천차만별인 상황을 자주 마주하게 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0039.html">Machida gourmet 안내와 상수 마사지 추천정보 예약 팁</a>
+        <p class="post-item__summary">Machida gourmet 안내 글이 여행자의 동선을 정리해주듯, 전문적인 상수 마사지 추천정보 또한 올바른 예약 절차를 안내해야 합니다. 하지만 많은 이용객이 예약 과정에서 사소한 실수를 저질러</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0040.html">Machida gourmet 안내 기반 망원 노래방 추천정보 확인</a>
+        <p class="post-item__summary">Machida gourmet 안내에서 맛집의 위치가 중요하듯, 망원 노래방 추천정보 또한 접근성이 선택의 핵심 기준이 됩니다. 노래방이라는 공간은 이동의 편리함이 이용자의 기분과 전체적인 만족도에 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0041.html">Machida gourmet 안내와 홍대 노래방 추천정보 비교 분석</a>
+        <p class="post-item__summary">오랜만에 모인 지인들과 즐거운 저녁 식사를 마친 뒤 자연스럽게 다음 코스를 고민하게 됩니다. 먼 이국땅의 Machida gourmet 안내를 참고하며 맛집을 찾아다니는 열정만큼이나, 국내에서도 장소</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0042.html">Machida gourmet 안내를 통한 공덕 셔츠룸 추천정보 활용법</a>
+        <p class="post-item__summary">많은 분이 특정 업종에 대해 가지는 편견 중 하나는 정보의 투명성이 낮다는 오해입니다. 사실 Machida gourmet 안내 시스템이 외식 정보를 상세히 분류하듯, 국내 특정 서비스들도 정형화된 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0043.html">Machida gourmet 안내와 비교하는 연남 유흥 추천정보 가이드</a>
+        <p class="post-item__summary">즐거운 모임을 위해 필요한 조건은 쾌적한 시설, 편리한 위치, 그리고 적절한 가격대입니다. Machida gourmet 안내가 맛집 탐방객에게 최적의 동선을 제시하는 것처럼, 연남 지역의 방문객들도</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0044.html">Machida gourmet 안내로 보는 마곡 가라오케 추천정보 판단기준</a>
+        <p class="post-item__summary">당신은 과연 합리적인 기준으로 장소를 선택하고 있습니까? Machida gourmet 안내 시스템이 음식점의 품질을 평가하는 객관적 지표를 제공하듯이, 우리 주변의 업소들도 기준점을 갖고 분석해야 </p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <a class="pager__link" href="posts.html">1</a>
+      <span class="pager__current">2</span>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>

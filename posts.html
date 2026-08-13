@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (1/2) · machida-gourmet</title>
+  <meta name="description" content="machida-gourmet에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://idae-massage-note.water-server.store/posts.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+        /* CSS Reset & Variables */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-tertiary: #1e1e1e;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --accent-color: #d4af37;
+            --accent-hover: #f3e5ab;
+            --border-color: #2c2c2e;
+            --font-serif: 'Playfair Display', 'Noto Serif KR', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            letter-spacing: -0.02em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            letter-spacing: -0.03em;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Header & Navigation */
+        .v-main-1wdk-container {
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .v-item-bi6p {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .r-ico-r2x5 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent-color);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+        }
+
+        .v-main-1wdk-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .v-main-1wdk-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+        }
+
+        .v-main-1wdk-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* Layout & Sections */
+        .hero-section {
+            padding: var(--spacing-lg) var(--spacing-md);
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+
+        @media (min-width: 768px) {
+            .editorial-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .full-width-column {
+                grid-column: span 2;
+            }
+        }
+
+        .editorial-card {
+            background-color: var(--bg-secondary);
+            padding: 2.5rem;
+            border-left: 3px solid var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        .editorial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Lists and Details */
+        .styled-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .styled-list li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .styled-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* FAQ Accordion Style */
+        .faq-section {
+            background-color: var(--bg-tertiary);
+            padding: var(--spacing-lg) var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: var(--spacing-md) var(--spacing-md);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        footer p {
+            text-align: center;
+            margin-bottom: 0;
+        }
+    </style>
+  <meta property="og:title" content="글 목록 (1/2) · machida-gourmet">
+  <meta property="og:description" content="machida-gourmet에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://idae-massage-note.water-server.store/posts.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header class="v-main-1wdk-container">
+        <nav class="v-item-bi6p">
+            <a href="/" class="r-ico-r2x5">MACHIDA GOURMET</a>
+            <ul class="v-main-1wdk-menu">
+                <li><a href="/" class="v-main-1wdk-link">Home</a></li>
+                <li><a href="/guide" class="v-main-1wdk-link">Guide</a></li>
+                <li><a href="/archive" class="v-main-1wdk-link">Archive</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 33개 · 1/2 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0023.html">Machida gourmet 안내에서 배운 눈으로 동대문 발관리를 고르다</a>
+        <p class="post-item__summary">평일 저녁 여섯 시 무렵, 마치다역 앞 상점가를 걷다 보면 퇴근길 사람들이 가게 앞 차림표 앞에서 잠시 멈췄다 흩어지는 풍경이 반복된다. 몇 초 사이에 들어갈 가게가 정해지는 셈인데, 그 짧은 판단</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0024.html">Machida gourmet 안내 방식으로 정리한 마포 소셜 라운지 선택 분기</a>
+        <p class="post-item__summary">맛집 정보를 오래 정리하다 보면 추천이라는 말을 점점 아끼게 된다. 같은 가게라도 누구와 몇 명이 가느냐에 따라 완전히 다른 경험이 되기 때문이다. 그래서 요즘은 결론 대신 분기표를 만든다. 조건을</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0025.html">Machida gourmet 안내 편집자가 본 도메인 지수 관리의 원칙</a>
+        <p class="post-item__summary">오래된 글을 관리하는 일은 생각보다 머리카락 관리와 닮았다. 한창 풍성할 때는 아무 신경도 쓰지 않다가, 빠지기 시작한 뒤에야 거울 앞에서 시간을 보내게 된다. 사이트의 지수도 마찬가지여서, 떨어지</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0026.html">Machida gourmet 안내와 콘텐츠 급수, 조건부터 고정하는 법</a>
+        <p class="post-item__summary">수조를 두 개 상상해 보자. 한쪽은 새 물이 계속 돌아 들어오고, 다른 쪽은 처음 받은 물로 버틴다. 몇 주 지나면 냄새부터 달라진다. 사이트도 같아서, 바깥에서 신선한 흐름이 계속 들어오는 곳과 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0027.html">Machida gourmet 안내처럼 준비하는 단체 가라오케 자리 잡기</a>
+        <p class="post-item__summary">회식 자리를 정하는 일은 메뉴 고르기보다 자리 배치 계산에 가깝다. 마치다에서 단체 저녁을 준비해 본 사람이라면 알 것이다. 열 명이 넘는 순간 맛보다 테이블 구조와 예약 조건이 저녁의 성패를 좌우</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0028.html">Machida gourmet 안내가 알려준 가격 정보 확인 습관</a>
+        <p class="post-item__summary">늦은 밤 계산대 앞, 일행의 표정이 굳는다. 예상한 금액과 계산서의 숫자가 다르기 때문이다. 종업원은 차림표 구석의 작은 글씨를 가리키고, 일행은 결국 말없이 계산을 마친다. 어느 동네의 밤거리에서</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0029.html">Machida gourmet 안내 기록법으로 본 검색 감점 회복 절차</a>
+        <p class="post-item__summary">고백부터 하자면, 한동안 검색 유입이 눈에 띄게 가라앉은 시기를 겪은 적이 있다. 잘 읽히던 글들이 순서대로 뒤로 밀렸고, 원인을 몰라 한 주를 그냥 흘려보냈다. 그때 도움이 된 것이 취재 수첩처럼</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0030.html">Machida gourmet 안내 취재법으로 비교한 코인노래방 방음</a>
+        <p class="post-item__summary">같은 목표를 두 경로로 밟아 보면 정보의 값이 드러난다. 조용히 노래 연습할 방을 찾는다는 목표를 놓고, 검색만으로 고르는 길과 확인을 거쳐 고르는 길을 나란히 놓아 보자. 출발점은 같아도 도착점은</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0031.html">Machida gourmet 안내를 닮은 마포 홍대 밤문화 가이드 읽는 법</a>
+        <p class="post-item__summary">금요일 밤 홍대 골목, 어떤 가게 앞에는 줄이 길게 늘어서 있고 바로 옆 가게는 한산하다. 줄 선 쪽을 따라 들어가는 것이 자연스러워 보이지만, 삼십 분을 기다려 들어간 자리가 기대만 못한 밤도 적</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0032.html">Machida gourmet 안내와 리얼 후기, 두 기록의 공통 조건</a>
+        <p class="post-item__summary">믿을 만한 정보에 닿는 길은 크게 둘이다. 잘 만들어진 소개를 따라가는 길과, 실제 사용의 흔적을 따라가는 길. 같은 목표를 향한 두 여정을 나란히 걸어 보면 어느 쪽이 언제 미끄러지는지가 보인다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0033.html">Machida gourmet 안내 작성 루틴과 자동화 코딩 스쿨의 교차점</a>
+        <p class="post-item__summary">자동화 도입이 실패로 끝나는 경우를 거꾸로 파 보면 공통 장면이 나온다. 도구는 이미 결제되어 있고, 화면에는 절반쯤 만들다 만 흐름이 떠 있고, 담당자는 다시 손으로 일하고 있다. 도구가 나빴을까</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0034.html">Machida gourmet 안내 시선으로 본 틈새 키워드 트래픽 전략</a>
+        <p class="post-item__summary">붐비는 번화가 목보다 골목 안쪽의 자리가 오래 가는 경우를 상권에서는 종종 본다. 경쟁이 덜한 자리에서 단골을 쌓는 구조이기 때문이다. 검색 트래픽의 세계에도 같은 지형이 있다. 모두가 달려드는 큰</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0035.html">Machida gourmet 안내 필자가 정리한 예약 바가지 예방 원칙</a>
+        <p class="post-item__summary">계획보다 훨씬 큰 지출로 끝난 저녁을 되짚어 보면, 사고는 계산대가 아니라 예약 단계에서 이미 시작되어 있었음을 알게 된다. 바가지라 부르는 결과의 해부는 그래서 계산서가 아니라 예약 통화의 복기에</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0036.html">Machida gourmet 안내 통념 검증법으로 본 셔츠룸 방문 준비</a>
+        <p class="post-item__summary">통념은 편리하지만 조건을 타지 않는 통념은 없다. 맛집 세계의 통념 하나를 보자. 유명한 집은 줄을 서면 언젠가 들어간다. 대체로 맞다. 그러나 영업시간이 짧은 가게, 재료 소진이 빠른 가게 앞에서</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0037.html">Machida gourmet 안내 점검표에서 나온 크롤 버짓 관리법</a>
+        <p class="post-item__summary">같은 목표를 향한 두 사이트의 여정을 나란히 두고 보자. 목표는 하나, 새 글이 제때 색인되는 것이다. 한쪽은 글만 쌓고 구조는 돌보지 않는다. 다른 한쪽은 철마다 한 번씩 내부를 점검한다. 처음 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0038.html">Machida gourmet 안내 기준으로 고르는 단체 회식 노래방</a>
+        <p class="post-item__summary">회식 이차 장소를 정할 때 가장 흔한 통념은 인원수만 맞으면 된다는 것이다. 스무 명이 들어가는 방이면 스무 명의 회식이 성립한다는 계산이다. 숫자로는 맞지만 현장에서는 자주 틀린다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0039.html">Machida gourmet 안내를 읽듯 살피는 셔츠룸 정보 페이지 판별법</a>
+        <p class="post-item__summary">낯선 분야의 정보 페이지를 고르는 일은 낯선 동네에서 밥집을 고르는 일과 구조가 같다. 간판은 많고 확신은 없다. 이럴 때 쓰라고 갈림길형 판별법이 있다. 질문 몇 개를 순서대로 통과시키면 후보가 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0040.html">Machida gourmet 안내 경험으로 비교한 마포 가라오케 예약 경로</a>
+        <p class="post-item__summary">단체 저녁의 이차를 정하는 두 경로가 있다. 하나는 일차가 끝난 뒤 거리로 나서서 자리를 찾는 길, 다른 하나는 날짜가 잡히는 순간 이차까지 예약해 두는 길. 같은 목표를 향한 두 여정의 끝은 생각</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0041.html">Machida gourmet 안내</a>
+        <p class="post-item__summary">마치다 지역의 미식 문화를 체계적으로 탐방할 때 가장 먼저 정해야 할 것은 제약 조건이다. 예산과 확보할 수 있는 시간, 그리고 역에서의 이동 거리라는 세 축을 미리 못 박아 두면 후보가 자연스럽게</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0042.html">Machida gourmet 안내</a>
+        <p class="post-item__summary">마치다에서 식사할 곳을 고를 때 많은 사람이 간판의 크기와 줄의 길이부터 본다. 그런데 줄이 길다는 사실은 맛의 근거라기보다 노출의 결과인 경우가 적지 않다. 정작 확인해야 할 것은 주방이 재료를 </p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <span class="pager__current">1</span>
+      <a class="pager__link" href="posts-2.html">2</a>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>
