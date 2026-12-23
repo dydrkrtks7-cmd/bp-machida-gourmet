@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://idae-massage-note.water-server.store/sitemap.xml
 Sitemap: https://idae-massage-note.water-server.store/sitemap-pages.xml
+
